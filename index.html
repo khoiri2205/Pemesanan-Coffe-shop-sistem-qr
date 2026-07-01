@@ -687,6 +687,80 @@
     }
     .table-modal-takeaway:hover { color: var(--text); border-color: var(--gold); }
 
+    /* ─── PAYMENT DETAIL PANEL ───────────────────── */
+    .pay-detail-panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px; margin-bottom: 14px;
+      text-align: center;
+    }
+    .pay-detail-qr img { width: 160px; height: 160px; border-radius: 10px; margin-bottom: 10px; background:#fff; padding:8px; }
+    .pay-detail-note { font-size: 0.72rem; color: var(--muted); line-height: 1.5; }
+    .pay-detail-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--card2); border: 1px solid var(--border); border-radius: var(--radius-xs);
+      padding: 10px 12px; margin-bottom: 8px; text-align: left;
+    }
+    .pay-detail-row-info .label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .pay-detail-row-info .value { font-size: 0.92rem; font-weight: 700; color: var(--gold-light); font-family: var(--display); }
+    .pay-copy-btn {
+      background: var(--gold-dim); border: 1px solid var(--border2); color: var(--gold-light);
+      border-radius: 50px; padding: 6px 12px; font-size: 0.68rem; font-weight: 700;
+      cursor: pointer; font-family: var(--font); transition: var(--transition); flex-shrink: 0;
+    }
+    .pay-copy-btn:hover { background: var(--gold); color: #000; }
+    .ewallet-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+    .ewallet-tab {
+      flex: 1; background: var(--card2); border: 1px solid var(--border); color: var(--muted);
+      border-radius: var(--radius-xs); padding: 8px 4px; font-size: 0.7rem; font-weight: 700;
+      cursor: pointer; font-family: var(--font); transition: var(--transition); text-align: center;
+    }
+    .ewallet-tab.selected { border-color: var(--gold); background: var(--gold-dim); color: var(--gold-light); }
+
+    /* ─── KASIR DASHBOARD ─────────────────────────── */
+    .kasir-screen {
+      position: fixed; inset: 0; z-index: 900;
+      background: var(--bg); display: none; flex-direction: column; overflow-y: auto;
+      max-width: 480px; margin: 0 auto;
+    }
+    .kasir-screen.show { display: flex; }
+    .kasir-topbar {
+      padding: 16px 18px; display: flex; align-items: center; gap: 12px;
+      border-bottom: 1px solid var(--border); background: var(--surface); flex-shrink: 0;
+      position: sticky; top: 0; z-index: 5;
+    }
+    .kasir-heading { font-family: var(--display); font-size: 1.1rem; color: var(--gold-light); flex: 1; }
+    .kasir-live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 1.5s ease infinite; }
+    .kasir-body { padding: 16px 18px; flex: 1; }
+    .kasir-empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+    .kasir-order-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 14px;
+    }
+    .kasir-order-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .kasir-order-id { font-family: var(--display); font-size: 1.3rem; font-weight: 900; color: var(--gold-light); }
+    .kasir-order-meta { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .kasir-status-badge {
+      font-size: 0.65rem; font-weight: 800; padding: 4px 10px; border-radius: 50px;
+      text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap;
+    }
+    .kasir-status-badge.pending { background: rgba(96,165,250,0.15); color: var(--blue); border: 1px solid rgba(96,165,250,0.3); }
+    .kasir-status-badge.preparing { background: rgba(201,150,44,0.15); color: var(--gold); border: 1px solid rgba(201,150,44,0.3); }
+    .kasir-status-badge.ready { background: rgba(74,222,128,0.15); color: var(--green); border: 1px solid rgba(74,222,128,0.3); }
+    .kasir-status-badge.done { background: rgba(255,255,255,0.08); color: var(--muted); border: 1px solid var(--border); }
+    .kasir-items { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 8px 0; margin-bottom: 10px; }
+    .kasir-item-row { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text); padding: 3px 0; }
+    .kasir-note { font-size: 0.75rem; color: var(--gold-light); background: var(--gold-dim); border-radius: var(--radius-xs); padding: 6px 10px; margin-bottom: 10px; }
+    .kasir-pay-row { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; color: var(--text); margin-bottom: 12px; }
+    .kasir-actions { display: flex; gap: 8px; }
+    .kasir-action-btn {
+      flex: 1; border: none; border-radius: var(--radius-xs); padding: 10px; font-size: 0.78rem;
+      font-weight: 700; cursor: pointer; font-family: var(--font); transition: var(--transition);
+      background: var(--gold); color: #000;
+    }
+    .kasir-action-btn:hover { background: var(--gold-light); }
+    .kasir-action-btn.secondary { background: var(--card2); color: var(--muted); border: 1px solid var(--border); }
+    .kasir-action-btn.secondary:hover { color: var(--text); border-color: var(--gold); }
+
     /* ─── TOAST ──────────────────────────────────── */
     .toast {
       position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(30px);
@@ -805,6 +879,17 @@
 </div>
 
 <!-- ══════════════════════════════════════════
+     KASIR DASHBOARD (akses via ?kasir=1)
+══════════════════════════════════════════ -->
+<div class="kasir-screen" id="kasirScreen">
+  <div class="kasir-topbar">
+    <div class="kasir-heading">🧾 Dashboard Kasir</div>
+    <span class="kasir-live-dot" title="Live — auto update"></span>
+  </div>
+  <div class="kasir-body" id="kasirBody"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
      LOYALTY SHEET
 ══════════════════════════════════════════ -->
 <div class="loyalty-overlay" id="loyaltyOverlay" onclick="if(event.target===this)closeLoyalty()">
@@ -881,8 +966,18 @@
   let loyaltyData  = null;
   let redeemPts    = 0;
   let currentOrderId = null;
-  let selectedPayment = 'cash';
+  let selectedPayment = 'qris';   // qris | bank | ewallet
+  let selectedEwallet = 'gopay';  // gopay | dana | shopeepay
+  let currentStep = 1;
   let trackerInterval = null;
+
+  // Info pembayaran (demo — ganti dengan data toko asli)
+  const bankAccount = { bank: 'BCA', number: '4270 1234 5678', name: 'Kopi Nusantara' };
+  const ewallets = {
+    gopay:     { label: 'GoPay',     icon: '🟢', number: '081213233141' },
+    dana:      { label: 'DANA',      icon: '🔵', number: '0818931892319' },
+    shopeepay: { label: 'ShopeePay', icon: '🟠', number: '081289317371263' },
+  };
 
   // ── FLOOR PLAN STATE ──────────────────────────────
   // Denah kafe: meja indoor dekat jendela, meja tengah, dan teras outdoor.
@@ -902,10 +997,67 @@
   ];
   let selectedTableId = null;
 
+  // ── SHARED-STATE HELPERS (localStorage — sinkron antar tab di browser yang sama) ──
+  function getOccupiedTables() {
+    try { return JSON.parse(localStorage.getItem('kn_occupied') || '[]'); } catch { return []; }
+  }
+  function occupyTable(id) {
+    const occ = getOccupiedTables();
+    if (!occ.includes(id)) { occ.push(id); localStorage.setItem('kn_occupied', JSON.stringify(occ)); }
+  }
+  function freeTable(id) {
+    const occ = getOccupiedTables().filter(x => x !== id);
+    localStorage.setItem('kn_occupied', JSON.stringify(occ));
+  }
+  function parseTableId(str) {
+    if (!str) return null;
+    const m = String(str).match(/Meja (\d+)/);
+    return m ? parseInt(m[1]) : null;
+  }
+
+  function getOrders() {
+    try { return JSON.parse(localStorage.getItem('kn_orders') || '[]'); } catch { return []; }
+  }
+  function pushOrder(order) {
+    const orders = getOrders();
+    orders.unshift(order);
+    localStorage.setItem('kn_orders', JSON.stringify(orders));
+  }
+  function updateOrderStatus(id, status) {
+    const orders = getOrders();
+    const o = orders.find(x => x.id === id);
+    if (!o) return;
+    o.status = status;
+    localStorage.setItem('kn_orders', JSON.stringify(orders));
+    if (status === 'done') {
+      const tid = parseTableId(o.table);
+      if (tid) freeTable(tid);
+    }
+    renderKasir();
+  }
+
+  // Sinkron real-time antar tab browser yang sama
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'kn_orders') {
+      if (document.getElementById('trackerScreen')?.classList.contains('show')) loadTrackerData(currentOrderId);
+      if (document.getElementById('kasirScreen')?.classList.contains('show')) renderKasir();
+    }
+    if (e.key === 'kn_occupied') {
+      if (document.getElementById('tableModal')?.classList.contains('open')) renderFloorPlan();
+    }
+  });
+
   // ── INIT ─────────────────────────────────────────
   window.addEventListener('DOMContentLoaded', () => {
-    // Auto-detect table from URL ?meja=5
     const params = new URLSearchParams(location.search);
+
+    // Mode kasir: buka dashboard, skip alur pemesanan pelanggan
+    if (params.get('kasir') === '1') {
+      openKasir();
+      return;
+    }
+
+    // Auto-detect table from URL ?meja=5
     const mejaParam = params.get('meja') || params.get('table');
     if (mejaParam) {
       const asId = parseInt(mejaParam);
@@ -1391,26 +1543,29 @@
   }
 
   function buildFloorPlanSvg() {
+    const dynOccupied = getOccupiedTables();
     const shapes = floorTables.map(t => {
+      const isOccupied = t.occupied || dynOccupied.includes(t.id);
       const cls = ['fp-table-shape'];
       if (t.id === selectedTableId) cls.push('selected');
-      if (t.occupied) cls.push('occupied');
-      const onclick = t.occupied ? '' : `onclick="selectFloorTable(${t.id})"`;
-      const labelFill = (t.id === selectedTableId) ? '#000' : (t.occupied ? 'var(--muted)' : 'var(--text)');
+      if (isOccupied) cls.push('occupied');
+      const onclick = isOccupied ? '' : `onclick="selectFloorTable(${t.id})"`;
+      const labelFill = (t.id === selectedTableId) ? '#000' : (isOccupied ? 'var(--muted)' : 'var(--text)');
+      const seatText = isOccupied ? 'Terisi' : t.seats + ' kursi';
 
       if (t.shape === 'circle') {
         return `
           <g ${onclick}>
             <circle class="${cls.join(' ')}" cx="${t.x}" cy="${t.y}" r="${t.r}"></circle>
             <text class="fp-table-label" x="${t.x}" y="${t.y + 3}" font-size="11" text-anchor="middle" fill="${labelFill}">${t.id}</text>
-            <text class="fp-seats-label" x="${t.x}" y="${t.y + t.r + 12}" font-size="8" text-anchor="middle">${t.occupied ? 'Terisi' : t.seats + ' kursi'}</text>
+            <text class="fp-seats-label" x="${t.x}" y="${t.y + t.r + 12}" font-size="8" text-anchor="middle">${seatText}</text>
           </g>`;
       }
       return `
         <g ${onclick}>
           <rect class="${cls.join(' ')}" x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="6"></rect>
           <text class="fp-table-label" x="${t.x + t.w/2}" y="${t.y + t.h/2 + 3}" font-size="11" text-anchor="middle" fill="${labelFill}">${t.id}</text>
-          <text class="fp-seats-label" x="${t.x + t.w/2}" y="${t.y + t.h + 12}" font-size="8" text-anchor="middle">${t.occupied ? 'Terisi' : t.seats + ' kursi'}</text>
+          <text class="fp-seats-label" x="${t.x + t.w/2}" y="${t.y + t.h + 12}" font-size="8" text-anchor="middle">${seatText}</text>
         </g>`;
     }).join('');
 
@@ -1427,7 +1582,6 @@
         <!-- pembatas teras (kanan) -->
         <line class="fp-divider" x1="215" y1="55" x2="215" y2="400"></line>
         <text class="fp-zone-label" x="222" y="60" font-size="8">TERAS</text>
-        <text class="fp-zone-label" x="60" y="60" font-size="8" text-anchor="middle" opacity="0.7"></text>
         <!-- label area tengah -->
         <text class="fp-zone-label" x="150" y="60" font-size="8" text-anchor="middle">AREA TENGAH</text>
         <!-- pintu masuk -->
@@ -1472,6 +1626,7 @@
       tableNum = 'Take Away';
     } else {
       tableNum = 'Meja ' + val;
+      occupyTable(val); // langsung terisi, tidak bisa dipilih orang lain
     }
     document.getElementById('tableModal').classList.remove('open');
     updateTableDisplay();
